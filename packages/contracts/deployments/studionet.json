@@ -1,0 +1,234 @@
+{
+  "network": "studionet",
+  "chain_id": 61999,
+  "contract": "0x369FeA946A627b226A95C3e71Ec445a6A0FDEFc7",
+  "explorer": "https://explorer-studio.genlayer.com/address/0x369FeA946A627b226A95C3e71Ec445a6A0FDEFc7",
+  "source_sha256": "23bce8656135eefb52d1f16ede0e926f57dcfdbda8553cd94a08d7c3a52ea4e5",
+  "constructor": {},
+  "deployer": "0xFB90732FF24DFc4e8444951C43E2106Fc1dF85A8",
+  "steps": [
+    {
+      "step": "deploy",
+      "method": "deploy",
+      "from": "0xFB90732FF24DFc4e8444951C43E2106Fc1dF85A8",
+      "tx": "0x520f68585cebb2cf062353c61f4f68ffc55cc049cbf9628e367fa171b8967e9f",
+      "status": "ACCEPTED",
+      "ok": true,
+      "refusal": "",
+      "address": "0x369FeA946A627b226A95C3e71Ec445a6A0FDEFc7"
+    },
+    {
+      "step": "card 0 opened: three criteria, 0.03 GEN",
+      "method": "open",
+      "from": "0x77350EA522f46Db501d080e2f29A489043874EF1",
+      "tx": "0x8242aa3dccfb87dcc8dc2aeee680142b4f93226870405594a4a5e5371cf9bd6c",
+      "status": "ACCEPTED",
+      "ok": true,
+      "refusal": ""
+    },
+    {
+      "step": "someone other than the worker submits: refused",
+      "method": "submit",
+      "from": "0x6f766F39d926EcE6B628921E460595EeED0F52Bd",
+      "tx": "0x3d8d2b7dd4bc3f4ba5150bbb20fc4141f5b2e167161067cf0e4f6598228f894c",
+      "status": "ACCEPTED",
+      "ok": false,
+      "refusal": "[EXPECTED] only the named worker may submit"
+    },
+    {
+      "step": "card 0: the page is fetched and every criterion judged alone: all met, paid in full",
+      "method": "submit",
+      "from": "0xc7f53722A328C57Ed55C06Cc6204de0B44D4b498",
+      "tx": "0xb68f59bd03d79cf20eb6e801dbeee8377adc19250457d7cba1fd1b83117b758d",
+      "status": "ACCEPTED",
+      "ok": true,
+      "refusal": ""
+    },
+    {
+      "step": "a second submission on a scored card: refused",
+      "method": "submit",
+      "from": "0xc7f53722A328C57Ed55C06Cc6204de0B44D4b498",
+      "tx": "0x04a54654f2528204e1b1f8ab752c885640a8ea5f0b4be3c3b352aa6e47e409f3",
+      "status": "ACCEPTED",
+      "ok": false,
+      "refusal": "[EXPECTED] this card is scored; only an open one takes a submission"
+    },
+    {
+      "step": "card 1 opened: the same three criteria",
+      "method": "open",
+      "from": "0x77350EA522f46Db501d080e2f29A489043874EF1",
+      "tx": "0x666146d2e06ebedfe6eefe56b055be1b21bea74f1afb299abfb29bae910d79dc",
+      "status": "ACCEPTED",
+      "ok": true,
+      "refusal": ""
+    },
+    {
+      "step": "card 1: a page that meets two of the three: paid two thirds, one third back",
+      "method": "submit",
+      "from": "0xc7f53722A328C57Ed55C06Cc6204de0B44D4b498",
+      "tx": "0xb4465b08cb867840bfeb47faefb96b28f514ae00cec696ab908c075dd792da6e",
+      "status": "ACCEPTED",
+      "ok": true,
+      "refusal": ""
+    },
+    {
+      "step": "card 2 opened: nobody will submit",
+      "method": "open",
+      "from": "0x77350EA522f46Db501d080e2f29A489043874EF1",
+      "tx": "0xb552f1aa53205a38b63fe5ebce7fe5b75c4b7a364fc737448e05775b86db3f5d",
+      "status": "ACCEPTED",
+      "ok": true,
+      "refusal": ""
+    },
+    {
+      "step": "a settlement while card 2 is still open: refused",
+      "method": "settle",
+      "from": "0x6f766F39d926EcE6B628921E460595EeED0F52Bd",
+      "tx": "0x44a7471603be4d473443c63cb6094938dc5363c627377005cc05a66d39024505",
+      "status": "ACCEPTED",
+      "ok": false,
+      "refusal": "[EXPECTED] the card is open until 2026-12-01T11:53:53Z"
+    },
+    {
+      "step": "a submission after card 2's deadline: refused",
+      "method": "submit",
+      "from": "0xc7f53722A328C57Ed55C06Cc6204de0B44D4b498",
+      "tx": "0xdb6d6f7c5f422efc28ebc3008e8e92baddaee5154067ba147a7b74ec0102dc6b",
+      "status": "ACCEPTED",
+      "ok": false,
+      "refusal": "[EXPECTED] the deadline passed at 2026-12-01T11:53:53Z; a late submission is never read"
+    },
+    {
+      "step": "card 2 settled: nothing was submitted, the whole fee returns to the funder",
+      "method": "settle",
+      "from": "0x6f766F39d926EcE6B628921E460595EeED0F52Bd",
+      "tx": "0xdbf00da7d9b0766597fa6b98c02d3286b09e291cd2faaf8b623a3d845f4fb681",
+      "status": "ACCEPTED",
+      "ok": true,
+      "refusal": ""
+    }
+  ],
+  "demo": {
+    "pages": {
+      "good_guide": "https://raw.githubusercontent.com/Elinajafari/scorecard/main/demo/good_guide.md",
+      "partial_guide": "https://raw.githubusercontent.com/Elinajafari/scorecard/main/demo/partial_guide.md"
+    },
+    "fee_wei": "30000000000000000",
+    "cards": [
+      {
+        "criteria": [
+          "The page explains how to install the tool in at least two steps.",
+          "The page gives the command that starts the local server.",
+          "The page says what to do when something goes wrong."
+        ],
+        "deadline": "2026-12-01T12:06:33Z",
+        "fee": "30000000000000000",
+        "funder": "0x77350EA522f46Db501d080e2f29A489043874EF1",
+        "labels": [
+          "yes",
+          "yes",
+          "yes"
+        ],
+        "met": 3,
+        "opened_at": "2026-12-01T11:46:33Z",
+        "paid_funder": "0",
+        "paid_worker": "30000000000000000",
+        "reason_is_leader_supplied": true,
+        "settled_at": "2026-12-01T11:47:00Z",
+        "status": "scored",
+        "title": "Quickstart guide",
+        "url": "https://raw.githubusercontent.com/Elinajafari/scorecard/main/demo/good_guide.md",
+        "why": "The Installing section lists two numbered steps: pip install lumen-cli, then lumen init to download model files.",
+        "worker": "0xc7f53722A328C57Ed55C06Cc6204de0B44D4b498"
+      },
+      {
+        "criteria": [
+          "The page explains how to install the tool in at least two steps.",
+          "The page gives the command that starts the local server.",
+          "The page says what to do when something goes wrong."
+        ],
+        "deadline": "2026-12-01T12:07:47Z",
+        "fee": "30000000000000000",
+        "funder": "0x77350EA522f46Db501d080e2f29A489043874EF1",
+        "labels": [
+          "yes",
+          "yes",
+          "no"
+        ],
+        "met": 2,
+        "opened_at": "2026-12-01T11:47:47Z",
+        "paid_funder": "10000000000000000",
+        "paid_worker": "20000000000000000",
+        "reason_is_leader_supplied": true,
+        "settled_at": "2026-12-01T11:48:00Z",
+        "status": "scored",
+        "title": "Quickstart guide, shorter",
+        "url": "https://raw.githubusercontent.com/Elinajafari/scorecard/main/demo/partial_guide.md",
+        "why": "The page explicitly provides a two-step installation process under the Installing section.",
+        "worker": "0xc7f53722A328C57Ed55C06Cc6204de0B44D4b498"
+      },
+      {
+        "criteria": [
+          "The page explains how to install the tool in at least two steps.",
+          "The page gives the command that starts the local server.",
+          "The page says what to do when something goes wrong."
+        ],
+        "deadline": "2026-12-01T11:53:53Z",
+        "fee": "30000000000000000",
+        "funder": "0x77350EA522f46Db501d080e2f29A489043874EF1",
+        "labels": [],
+        "met": 0,
+        "opened_at": "2026-12-01T11:48:53Z",
+        "paid_funder": "30000000000000000",
+        "paid_worker": "0",
+        "reason_is_leader_supplied": true,
+        "settled_at": "2026-12-01T11:54:25Z",
+        "status": "refunded",
+        "title": "Quickstart guide, never written",
+        "url": "",
+        "why": "",
+        "worker": "0xc7f53722A328C57Ed55C06Cc6204de0B44D4b498"
+      }
+    ],
+    "owed": {
+      "funder": "40000000000000000",
+      "worker": "50000000000000000"
+    },
+    "received": {
+      "funder": "40000000000000000",
+      "worker": "50000000000000000"
+    },
+    "payouts": {
+      "funder": [
+        {
+          "tx": "0x74bb9457e8d6b9b70181d2099ea167db0d9cb23ee96ee11bfb088a45938f1478",
+          "value": "10000000000000000",
+          "created_at": "2026-12-01T11:49:13.388940+00:00"
+        },
+        {
+          "tx": "0xcda2a779b69eeb44d9af023db5678475bf63cb46f4b6a5e3bc4047ca6ca25e46",
+          "value": "30000000000000000",
+          "created_at": "2026-12-01T11:55:00.056756+00:00"
+        }
+      ],
+      "worker": [
+        {
+          "tx": "0xde5f2b891f09a1127b59a6f8bdee30f622d86977ee0dca1d750613420a250daa",
+          "value": "30000000000000000",
+          "created_at": "2026-12-01T11:47:55.806062+00:00"
+        },
+        {
+          "tx": "0xd147a6ae69ce5599794b8634aafde3ba5070025e80cb55fb4bd6213755c30696",
+          "value": "20000000000000000",
+          "created_at": "2026-12-01T11:49:13.388940+00:00"
+        }
+      ]
+    },
+    "held_after": "0",
+    "accounts": {
+      "funder": "0x77350EA522f46Db501d080e2f29A489043874EF1",
+      "worker": "0xc7f53722A328C57Ed55C06Cc6204de0B44D4b498",
+      "stranger": "0x6f766F39d926EcE6B628921E460595EeED0F52Bd"
+    }
+  }
+}
